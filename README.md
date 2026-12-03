@@ -32,6 +32,14 @@ docker compose up --build -d
 
 [Avaa paikallinen demo](http://localhost:8080/). Paikallinen versio avautuu omalla koneella ilman tunnuksia. Sulje se komennolla `docker compose down`.
 
+Jos Docker ilmoittaa `port is already allocated`, portti 8080 on varattu. Voit käyttää macOS:ssä tai Linuxissa esimerkiksi porttia 8081:
+
+```sh
+VUOROVAHTI_PORT=8081 docker compose up --build -d
+```
+
+[Avaa demo portissa 8081](http://localhost:8081/).
+
 ### Ilman Dockeria
 
 Tarvitset Python 3.13:n, Node.js 24 LTS:n ja pnpm 11.25.0:n. Jos pnpm puuttuu, asenna se komennolla `npm install --global pnpm@11.25.0`. Avaa kaksi terminaalia projektin juurihakemistossa.
