@@ -22,13 +22,47 @@ Voit kokeilla toista ratkaisua aloittamalla Tomin tilanteen uudelleen. **Jokaine
 
 ## Paikallinen käynnistys
 
-Aja projektin juurihakemistossa Docker Composella:
+### Docker Composella
+
+Aja projektin juurihakemistossa:
 
 ```sh
 docker compose up --build -d
 ```
 
 [Avaa paikallinen demo](http://localhost:8080/). Paikallinen versio avautuu omalla koneella ilman tunnuksia. Sulje se komennolla `docker compose down`.
+
+### Ilman Dockeria
+
+Tarvitset Python 3.13:n, Node.js 24 LTS:n ja pnpm 11.25.0:n. Jos pnpm puuttuu, asenna se komennolla `npm install --global pnpm@11.25.0`. Avaa kaksi terminaalia projektin juurihakemistossa.
+
+**1. Käynnistä Flask ensimmäisessä terminaalissa.** Windowsissa (PowerShell):
+
+```powershell
+cd backend
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m flask --app run:app run --host 127.0.0.1 --port 5000
+```
+
+macOS:ssä ja Linuxissa:
+
+```sh
+cd backend
+python3.13 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python -m flask --app run:app run --host 127.0.0.1 --port 5000
+```
+
+**2. Käynnistä käyttöliittymä toisessa terminaalissa.** Komennot ovat samat kaikissa käyttöjärjestelmissä.
+
+```sh
+cd frontend
+pnpm install --frozen-lockfile
+pnpm exec vite --host 127.0.0.1 --port 5173 --strictPort
+```
+
+[Avaa demo selaimessa](http://127.0.0.1:5173/). Tunnuksia ei tarvita. Molemmat palvelimet pysähtyvät painamalla kummassakin terminaalissa `Ctrl+C`.
 
 ## Toteutus ja testit
 
